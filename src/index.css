@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium Global Styles */
+@layer base {
+  body {
+    @apply transition-colors duration-300 antialiased;
+  }
+}
+
+/* Micro-animations and effects */
+.hover-premium {
+  @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md;
+}
+
+/* Smooth glassmorphism */
+.glass-panel {
+  @apply bg-white/40 dark:bg-black/20 backdrop-blur-md border border-[#D1D1CB] dark:border-[#222222];
+}
+
+/* Custom scrolling progress bar */
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #8A9A8A 0%, #D1D1CB 100%);
+  z-index: 1000;
+  transition: width 0.1s ease-out;
+}

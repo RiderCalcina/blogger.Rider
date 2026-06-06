@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultmarkups='true' b:layoutsVersion='3' b:responsive='true' b:version='2' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+  <head>
+    <meta content='width=device-width, initial-scale=1' name='viewport'/>
+    <b:include data='blog' name='all-head-content'/>
+    <title><data:blog.pageTitle/></title>
+
+    <!-- Google Fonts -->
+    <link href='https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap' rel='stylesheet'/>
+
+    <!-- CSS del tema original de respaldo (en caso de que JS esté desactivado) -->
+    <b:skin><![CDATA[
+      #blogger-seo-data { display: block; }
+      body:has(#root:not(:empty)) #blogger-seo-data { display: none; }
+      
+      :root {
+        --bg-color: #F9F8F4;
+        --text-main: #1A1A1A;
+        --text-dim: #555555;
+        --accent: #8A9A8A;
+        --border-color: #D1D1CB;
+      }
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        font-family: 'Manrope', sans-serif;
+        margin: 0; padding: 20px;
+      }
+      .fallback-header { text-align: center; margin-bottom: 40px; }
+      .fallback-post { border: 1px solid var(--border-color); padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+    ]]></b:skin>
+
+    <!-- Inserción automática de Scripts y Styles por el Blogger Plugin (Vite) -->
+    <b:if cond='data:blog.view contains &quot;-DevServer&quot; or data:blog.view contains &quot;-PreviewServer&quot;'>
+      <!--blogger-plugin:head:begin--><!--blogger-plugin:head:end-->
+      <b:else/>
+      <b:comment><!--blogger-plugin:head:begin--></b:comment><b:comment><!--blogger-plugin:head:end--></b:comment>
+    </b:if>
+  </head>
+
+  <body>
+    <!-- Contenedor donde se montará la interfaz premium de React -->
+    <div id='root'></div>
+
+    <!-- Contenedor para conservar los datos de Blogger y para SEO -->
+    <div id='blogger-seo-data'>
+      <header class='fallback-header'>
+        <b:section id='header' maxwidgets='1' showaddelement='no'>
+          <b:widget id='Header1' locked='true' title='Cabecera' type='Header'>
+            <b:includable id='main'>
+              <h1 id='seo-blog-title'><data:title/></h1>
+              <p id='seo-blog-description'><data:description/></p>
+            </b:includable>
+          </b:widget>
+        </b:section>
+        
+        <!-- Enlaces originales para navegación y rastreo SEO -->
+        <nav class='hidden-nav' style='display:none;'>
+          <a expr:href='data:blog.homepageUrl' id='seo-home-link'>Ultimos</a>
+          <a href='https://qwertyaserty.com' id='seo-qwerty-link'>Qwerty Aserty</a> 
+          <a href='https://github.com/RiderCalcina' id='seo-github-link'>GitHub</a>
+        </nav>
+      </header>
+
+      <main>
+        <b:section id='main' showaddelement='yes'>
+          <b:widget id='Blog1' locked='true' title='Entradas' type='Blog'>
+            <b:includable id='main'>
+              <div class='blog-posts'>
+                <b:loop values='data:posts' var='post'>
+                  <article class='post-data fallback-post' expr:data-id='data:post.id'>
+                    <h2 class='post-title'>
+                      <a expr:href='data:post.url'><data:post.title/></a>
+                    </h2>
+                    <span class='post-date'><data:post.timestamp/></span>
+                    <span class='post-url'><data:post.url/></span>
+                    <!-- El body contiene el html original del post -->
+                    <div class='post-body'><data:post.body/></div>
+                  </article>
+                </b:loop>
+              </div>
+              <b:include name='nextprev'/>
+            </b:includable>
+            
+            <b:includable id='nextprev'>
+              <div class='blog-pager' id='seo-blog-pager' style='display:none;'>
+                <b:if cond='data:newerPageUrl'>
+                  <a expr:href='data:newerPageUrl' id='seo-newer-link'>← Nuevos</a>
+                </b:if>
+                <b:if cond='data:olderPageUrl'>
+                  <a expr:href='data:olderPageUrl' id='seo-older-link'>Anteriores →</a>
+                </b:if>
+              </div>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </main>
+
+      <footer>
+        <b:section id='footer' showaddelement='yes'/>
+        <p>© <data:blog.title/> — Rider Calcina</p>
+      </footer>
+    </div>
+  </body>
+</html>
