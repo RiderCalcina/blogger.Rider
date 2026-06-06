@@ -42,15 +42,19 @@ export default function App() {
     }
 
     // 2. Extraer posts desde el DOM renderizado por Blogger
-    const postElements = document.querySelectorAll('.post-data');
+    const postElements = document.querySelectorAll('.post-data, .post');
     const parsedPosts: Post[] = [];
     const categorySet = new Set<string>();
     
     postElements.forEach((el, index) => {
       const id = el.getAttribute('data-id') || `post-${index}`;
+      if (parsedPosts.some(p => p.id === id)) return;
+
       const title = el.querySelector('.post-title')?.textContent?.trim() || 'Artículo sin título';
-      const date = el.querySelector('.post-date')?.textContent?.trim() || 'Fecha reciente';
-      const url = el.querySelector('.post-url')?.textContent?.trim() || '#';
+      let date = el.querySelector('.post-meta, .post-date')?.textContent?.trim() || 'Fecha reciente';
+      date = date.replace(/Diario\s*—\s*/gi, '').trim();
+      
+      const url = el.querySelector('.post-title a')?.getAttribute('href') || el.querySelector('.post-url')?.textContent?.trim() || '#';
       const body = el.querySelector('.post-body')?.innerHTML || '';
       
       // Auto-detectar tags o categorías basados en el contenido o si hay etiquetas pre-inyectadas
