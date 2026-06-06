@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Sun, Moon, Search, BookOpen, Globe, Mail, ArrowUpRight, Compass, Rss } from 'lucide-react';
 
 interface Post {
@@ -135,17 +136,38 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleDarkMode = () => {
-    if (darkMode) {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-      setDarkMode(false);
-    } else {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-      setDarkMode(true);
+  const toggleDarkMode = (e?: React.MouseEvent) => {
+    const nextTheme = !darkMode;
+    const apply = () => {
+      if (nextTheme) {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        setDarkMode(true);
+      } else {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        setDarkMode(false);
+      }
+    };
+
+    const doc = document as any;
+    if (!doc.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !e) {
+      apply();
+      return;
     }
+
+    const x = e.clientX;
+    const y = e.clientY;
+    document.documentElement.style.setProperty('--x', `${x}px`);
+    document.documentElement.style.setProperty('--y', `${y}px`);
+
+    doc.startViewTransition(() => {
+      flushSync(() => {
+        apply();
+      });
+    });
   };
+
 
   const filteredPosts = posts.filter(post => {
     const matchesSearch = post.title.toLowerCase().includes(search.toLowerCase()) || 

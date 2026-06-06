@@ -29,3 +29,29 @@
   z-index: 1000;
   transition: width 0.1s ease-out;
 }
+
+/* Animación de Transición de Vistas Circular para Dark Mode (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: reveal 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
+  z-index: 9999;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+@keyframes reveal {
+  from {
+    clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
+  }
+  to {
+    clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+  }
+}
